@@ -1,0 +1,4 @@
+gcs_bucket_name  = "norse-rampart-273715-ml-datasets"
+gcs_bucket_url   = "gs://norse-rampart-273715-ml-datasets"
+bigquery_dataset = "hackernews_processed"
+next_steps       = instructions after apply
