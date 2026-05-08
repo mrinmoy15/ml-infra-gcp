@@ -30,5 +30,6 @@ module "bigquery" {
   project_id  = var.project_id
   region      = var.region
   environment = var.environment
+  bq_location = "US"
   depends_on  = [module.apis]
 }

@@ -9,7 +9,7 @@ resource "google_bigquery_dataset" "ml_dataset" {
   dataset_id    = "hackernews_processed"
   friendly_name = "HackerNews Processed"
   description   = "Processed HackerNews data for ML training"
-  location      = var.region
+  location      = var.bq_location
   project       = var.project_id
 
   labels = {

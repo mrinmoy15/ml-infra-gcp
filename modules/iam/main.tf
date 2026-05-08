@@ -28,6 +28,21 @@ resource "google_project_iam_member" "bq_data_viewer" {
   member  = "serviceAccount:${google_service_account.pipeline_sa.email}"
 }
 
+# Add BigQuery user role — needed for public dataset access
+resource "google_project_iam_member" "bq_user" {
+  project = var.project_id
+  role    = "roles/bigquery.user"
+  member  = "serviceAccount:${google_service_account.pipeline_sa.email}"
+}
+
+# Grant pipeline SA ability to create/write tables in our dataset
+resource "google_bigquery_dataset_iam_member" "bq_data_editor" {
+  project    = var.project_id
+  dataset_id = "hackernews_processed"
+  role       = "roles/bigquery.dataEditor"
+  member     = "serviceAccount:${google_service_account.pipeline_sa.email}"
+}
+
 # BigQuery job run
 resource "google_project_iam_member" "bq_job_user" {
   project = var.project_id

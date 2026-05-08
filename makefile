@@ -45,11 +45,12 @@ help:
 setup:
 	@echo "Creating terraform structure..."
 	@bash setup_infrastructure.sh
-	@echo "Done!"
+	@echo "✅ Done!" 
 
 teardown:
 	@echo "Deleting terraform structure..."
 	@bash delete_infrastructure.sh
+	@echo "✅ Done!" 
 
 
 # ── Auth targets ──
@@ -82,8 +83,9 @@ init:
 	@echo "  Initializing Terraform — environment: $(ENV)"
 	@echo "  Downloads providers + sets up modules"
 	@echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-	@cd environments/$(ENV) && terraform init
-	@echo ""
+	@set -a && . $(ROOT_DIR)/.env.$(ENV) && set +a && \
+	unset GOOGLE_APPLICATION_CREDENTIALS && \
+	cd $(ROOT_DIR)/environments/$(ENV) && terraform init
 	@echo "✅ Init complete for environment: $(ENV)"
 
 plan:
@@ -91,6 +93,7 @@ plan:
 	@echo "  Planning — environment: $(ENV)"
 	@echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 	@set -a && . $(ROOT_DIR)/.env.$(ENV) && set +a && \
+	unset GOOGLE_APPLICATION_CREDENTIALS && \
 	cd $(ROOT_DIR)/environments/$(ENV) && \
 	terraform plan -var-file="terraform.tfvars"
 	@echo "✅ Plan complete — run: make apply ENV=$(ENV)"
@@ -101,6 +104,7 @@ apply:
 	@echo "  This will create real GCP resources"
 	@echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 	@set -a && . $(ROOT_DIR)/.env.$(ENV) && set +a && \
+	unset GOOGLE_APPLICATION_CREDENTIALS && \
 	cd $(ROOT_DIR)/environments/$(ENV) && \
 	terraform apply -var-file="terraform.tfvars"
 	@echo "✅ Apply complete — run: make destroy ENV=$(ENV) to teardown"
@@ -111,6 +115,7 @@ destroy:
 	@echo "  ⚠️  This deletes ALL GCP resources"
 	@echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 	@set -a && . $(ROOT_DIR)/.env.$(ENV) && set +a && \
+	unset GOOGLE_APPLICATION_CREDENTIALS && \
 	cd $(ROOT_DIR)/environments/$(ENV) && \
 	terraform destroy -var-file="terraform.tfvars"
 	@echo "✅ Destroy complete"

@@ -14,3 +14,9 @@ variable "environment" {
   description = "Environment: dev, staging, prod"
   type        = string
 }
+
+variable "bq_location" {
+  description = "BigQuery dataset location — US for public dataset compatibility"
+  type        = string
+  default     = "US" 
+}
